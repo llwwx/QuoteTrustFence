@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "records": 3,
+    "tainted": 2,
+    "instruction_violations": 1
+  },
+  "details": {
+    "violations": [
+      {
+        "id": "summary",
+        "untrusted_path": [
+          "doc",
+          "summary"
+        ]
+      }
+    ],
+    "tainted_ids": [
+      "doc",
+      "summary"
+    ]
+  }
+}

@@ -1,0 +1,76 @@
+# QuoteTrustFence
+
+**Check a declared provenance boundary before constructing an AI prompt.**
+
+![Actual fixture results](assets/demo.svg)
+
+[中文说明](README.zh-CN.md) · [Input examples](examples/) · [Tests](tests/) · [License](LICENSE)
+
+## Why
+
+Treat user-approved trusted IDs and explicitly untrusted imported records differently; validate parent lineage transitively, and enforce that derived records with any untrusted ancestor remain quoted-data. Provide witness ancestry for violations without inspecting content.
+
+## Quick start
+
+Python 3.11+, no runtime dependencies, GPU, API keys, or network calls.
+
+```bash
+python -m pip install .
+quotetrustfence examples/clean.json
+quotetrustfence examples/flagged.json --json
+```
+
+Or run without installing: `python quotetrustfence.py examples/clean.json`.
+
+## Input contract
+
+records topologically unordered {id,origin trusted/untrusted/derived,parents:[IDs],channel instruction/quoted_data}; trusted_roots list IDs approved by caller; no content required. All derived nodes need parents. See [clean](examples/clean.json) and [flagged](examples/flagged.json).
+The analysis API returns a JSON-serializable report with `schema_version`, `ok`, `summary`, and `details`.
+
+```python
+import json
+from pathlib import Path
+from quotetrustfence import analyze
+
+path = Path("examples/clean.json")
+result = analyze(json.loads(path.read_text(encoding="utf-8")), path.parent)
+print(result["summary"])
+```
+
+## Real outputs (synthetic inputs)
+
+### Clean fixture
+
+```text
+records: 3
+tainted: 2
+instruction_violations: 0
+exit: 0
+```
+### Flagged fixture
+
+```text
+records: 3
+tainted: 2
+instruction_violations: 1
+exit: 1
+```
+
+
+Exit codes: **0** means policy passed, **1** means valid input flagged a policy failure, **2** means invalid input.
+Use `--json` for automation; reports are also committed in `examples/`.
+
+## Limits
+
+Metadata-flow policy simulator, not a prompt-injection detector or a security guarantee. Never executes imported text; trusts caller's root identity assignment.
+
+## Development
+
+```bash
+python -m unittest discover -s tests -v
+python -m pip install build
+python -m build
+```
+
+The workflow tests Linux, Windows, and macOS after installing a built wheel. See [CONTRIBUTING](CONTRIBUTING.md).
+No remote services or physical devices are required. Licensed 0BSD.

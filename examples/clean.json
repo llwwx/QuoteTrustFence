@@ -1,0 +1,28 @@
+{
+  "trusted_roots": [
+    "system"
+  ],
+  "records": [
+    {
+      "id": "system",
+      "origin": "trusted",
+      "parents": [],
+      "channel": "instruction"
+    },
+    {
+      "id": "doc",
+      "origin": "untrusted",
+      "parents": [],
+      "channel": "quoted_data"
+    },
+    {
+      "id": "summary",
+      "origin": "derived",
+      "parents": [
+        "doc",
+        "system"
+      ],
+      "channel": "quoted_data"
+    }
+  ]
+}

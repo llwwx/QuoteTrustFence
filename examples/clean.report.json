@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "summary": {
+    "records": 3,
+    "tainted": 2,
+    "instruction_violations": 0
+  },
+  "details": {
+    "violations": [],
+    "tainted_ids": [
+      "doc",
+      "summary"
+    ]
+  }
+}
