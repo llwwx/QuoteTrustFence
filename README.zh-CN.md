@@ -62,7 +62,7 @@ quotetrustfence examples/flagged.json
 
 ## 工作原理
 
-records 给出 id、origin、parents 与 channel，trusted_roots 由调用方声明。沿父节点传播来源信息并检查指令通道。
+沿父子关系传播来源信息。只要存在不受信的祖先，或受信根节点尚未获批，该记录就应留在 `quoted_data` 通道。进入 `instruction` 通道时，报告会给出一条可追溯的来源路径。
 
 ## 集成示例
 
@@ -104,7 +104,7 @@ quotetrustfence examples/clean.json --json > report.json
 
 ## 输入与输出
 
-输入为 UTF-8 JSON 对象。各字段的约束见上方工作原理。
+`records` 无需按拓扑顺序排列。每项包含唯一 `id`、来源 `origin`（`trusted`、`untrusted` 或 `derived`）、父节点 ID 数组 `parents` 和通道 `channel`（`instruction` 或 `quoted_data`）。派生记录必须提供父节点，根节点的父节点数组为空。`trusted_roots` 列出调用方已批准的受信根节点 ID。
 
 下表列出 [clean.json](examples/clean.json) 和 [flagged.json](examples/flagged.json) 的字段。括号内为集合大小，横线表示该样例未提供此字段。
 
@@ -139,7 +139,7 @@ quotetrustfence [-h] [--version] [--json] input
 
 ## 适用范围与限制
 
-工具只核对元数据，不执行文本，也不检测文本中的攻击。
+这是元数据流向检查，来源身份由调用方负责。工具不执行导入文本，无法检测正文中的提示词注入或保证系统安全。
 
 ## 开发验证
 
