@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "records": 4,
+    "tainted": 3,
+    "instruction_violations": 1,
+    "exposed_roots": 2
+  },
+  "details": {
+    "violations": [
+      {
+        "id": "summary",
+        "untrusted_path": [
+          "doc",
+          "summary"
+        ]
+      }
+    ],
+    "tainted_ids": [
+      "doc",
+      "notes",
+      "summary"
+    ],
+    "root_impact": [
+      {
+        "root": "doc",
+        "reason": "untrusted",
+        "instruction_ids": [
+          "summary"
+        ]
+      },
+      {
+        "root": "notes",
+        "reason": "unapproved",
+        "instruction_ids": [
+          "summary"
+        ]
+      }
+    ]
+  }
+}

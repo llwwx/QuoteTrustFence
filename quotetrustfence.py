@@ -1,4 +1,4 @@
-"""Local-first project analysis and CLI."""
+"""Check a declared provenance boundary before constructing an AI prompt."""
 
 from __future__ import annotations
 
@@ -43,6 +43,13 @@ def _object(pairs):
     return result
 
 
+def _finite_float(value):
+    parsed = float(value)
+    if not math.isfinite(parsed):
+        raise ValueError(f"number out of range: {value}")
+    return parsed
+
+
 def _constant(value):
     raise ValueError(f"invalid JSON constant: {value}")
 
@@ -51,7 +58,38 @@ PROJECT = "QuoteTrustFence"
 TAGLINE = "Check a declared provenance boundary before constructing an AI prompt."
 
 
+def _root_impact(records, order, violations, allowed):
+    """Propagate root identities as bit sets, without enumerating every DAG path."""
+    roots = sorted(
+        k
+        for k, (origin, _, _) in records.items()
+        if origin == "untrusted" or (origin == "trusted" and k not in allowed)
+    )
+    masks = {key: 1 << i for i, key in enumerate(roots)}
+    for key in order:
+        mask = masks.get(key, 0)
+        for parent in records[key][1]:
+            mask |= masks[parent]
+        masks[key] = mask
+    targets = sorted(row["id"] for row in violations)
+    result = []
+    for index, key in enumerate(roots):
+        bit = 1 << index
+        affected = [name for name in targets if masks[name] & bit]
+        result.append(
+            {
+                "root": key,
+                "reason": "untrusted" if records[key][0] == "untrusted" else "unapproved",
+                "instruction_ids": affected,
+            }
+        )
+    return result
+
+
 def analyze(data, base_dir):
+    impact = data.get("root_impact", False)
+    if not isinstance(impact, bool):
+        raise ValueError("root_impact must be a boolean")
     allowed = data["trusted_roots"]
     if (
         not isinstance(allowed, list)
@@ -115,7 +153,7 @@ def analyze(data, base_dir):
                 q.append(child)
     if len(witness) != len(m):
         raise ValueError("cycle")
-    return report(
+    result = report(
         not errors,
         {
             "records": len(m),
@@ -124,6 +162,11 @@ def analyze(data, base_dir):
         },
         {"violations": errors, "tainted_ids": sorted(k for k, v in witness.items() if v)},
     )
+    if impact:
+        roots = _root_impact(m, witness, errors, set(allowed))
+        result["details"]["root_impact"] = roots
+        result["summary"]["exposed_roots"] = sum(bool(row["instruction_ids"]) for row in roots)
+    return result
 
 
 def main(argv=None):
@@ -137,12 +180,13 @@ def main(argv=None):
             ns.input.read_text(encoding="utf-8"),
             object_pairs_hook=_object,
             parse_constant=_constant,
+            parse_float=_finite_float,
         )
         if not isinstance(data, dict):
             raise ValueError("input must be JSON object")
         result = analyze(data, ns.input.parent)
         rendered = json.dumps(result, ensure_ascii=True, allow_nan=False, indent=2)
-    except (ValueError, KeyError, TypeError, OverflowError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, ArithmeticError, OSError, RecursionError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     if ns.json:

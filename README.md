@@ -2,7 +2,7 @@
 
 <img src="assets/banner.svg" alt="QuoteTrustFence · Check a declared provenance boundary before constructing an AI prompt." width="100%">
 
-**Check a declared provenance boundary before constructing an AI prompt.**
+**Trace every unapproved source that reaches an instruction.**
 
 <img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
@@ -11,6 +11,28 @@
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
+
+**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+
+A summary combines a quoted document, a trusted system message and local notes. A single witness path points to the document, but removing it would still leave the unapproved notes.
+
+```bash
+python quotetrustfence.py examples/sources.json --json
+```
+
+[Input](examples/sources.json) → [Full report](examples/sources.report.json) · `REVIEW` · exit `1`.
+
+Reported `summary`
+
+```json
+{"records":4,"tainted":3,"instruction_violations":1,"exposed_roots":2}
+```
+
+## From a witness path to all affected instructions
+
+Set `root_impact` to `true` for a reverse index in `details.root_impact`. Both `doc` (untrusted) and `notes` (declared trusted but missing from `trusted_roots`) reach `summary`. A root used only as quoted data has an empty `instruction_ids` list. `exposed_roots` counts only roots reaching at least one instruction.
+
+Multiple paths to the same instruction count once per root. The regular `violations` list retains one path per finding. The graph must be acyclic and contain at most 2,000 records. The caller supplies provenance and approvals. The check does not inspect text or validate source identities.
 
 ## Why QuoteTrustFence?
 

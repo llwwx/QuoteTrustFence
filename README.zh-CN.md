@@ -2,7 +2,7 @@
 
 <img src="assets/banner.zh-CN.svg" alt="QuoteTrustFence · 已声明来源与祖先关系的引用数据隔离检查（不执行文本）" width="100%">
 
-**已声明来源与祖先关系的引用数据隔离检查（不执行文本）**
+**追踪到达指令通道的每一个未批准来源。**
 
 <img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
 
@@ -11,6 +11,28 @@
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
+
+**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+
+一条摘要混合了引用文档、受信系统消息和本地笔记。单条证据路径指向文档，即使移除它，未获批准的笔记仍会影响指令。
+
+```bash
+python quotetrustfence.py examples/sources.json --json
+```
+
+[输入](examples/sources.json) → [完整报告](examples/sources.report.json)，`REVIEW`，退出码 `1`。
+
+报告中的 `summary`
+
+```json
+{"records":4,"tainted":3,"instruction_violations":1,"exposed_roots":2}
+```
+
+## 从单条路径追到所有受影响的指令
+
+设置 `root_impact: true` 后，`details.root_impact` 按根节点列出受影响的指令。`doc` 标为不受信，`notes` 虽声明受信但未列入 `trusted_roots`，两者均影响 `summary`。只留在引用通道的根节点，其 `instruction_ids` 为空。`exposed_roots` 只统计到达至少一条指令的根节点。
+
+同一根节点通过多条路径到达同一指令只计一次。常规 `violations` 仍为每条问题保留一条证据路径。图必须无环，最多 2,000 条记录。来源和批准名单由调用方提供，工具不读取文本内容，也不验证来源身份。
 
 ## 为什么用 QuoteTrustFence
 
