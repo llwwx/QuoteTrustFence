@@ -1,20 +1,16 @@
-<div align="center">
-
-<img src="assets/banner.svg" alt="QuoteTrustFence · Check a declared provenance boundary before constructing an AI prompt." width="100%">
-
-**Trace every unapproved source that reaches an instruction.**
-
-<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
-
 **English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/QuoteTrustFence/actions/workflows/ci.yml)
+
+<img src="assets/banner.svg" alt="QuoteTrustFence · Trace every source of an instruction" width="100%">
+
+**Trace an instruction back to every untrusted or unapproved source, even when the report shows just one witness path.**
 
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
-</div>
-
-**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+## One-minute demo
 
 A summary combines a quoted document, a trusted system message and local notes. A single witness path points to the document, but removing it would still leave the unapproved notes.
+
+From the checkout with Python 3.11 or later
 
 ```bash
 python quotetrustfence.py examples/sources.json --json
@@ -22,11 +18,20 @@ python quotetrustfence.py examples/sources.json --json
 
 [Input](examples/sources.json) → [Full report](examples/sources.report.json) · `REVIEW` · exit `1`.
 
+<img src="assets/concept.svg" alt="Both doc and notes reach the summary. Only system is on the trusted-root list." width="100%">
+
+> Removing `doc` alone leaves a second path from `notes`. Check the complete `root_impact` list before promoting a summary to an instruction.
+
+<details>
+<summary>Inspect the JSON example</summary>
+
 Reported `summary`
 
 ```json
 {"records":4,"tainted":3,"instruction_violations":1,"exposed_roots":2}
 ```
+
+</details>
 
 ## From a witness path to all affected instructions
 
@@ -40,7 +45,9 @@ Multiple paths to the same instruction count once per root. The regular `violati
 - A derived summary inherits an untrusted parent.
 - A trusted root is misidentified.
 
-<img src="assets/concept.svg" alt="Compare clean and flagged examples · instruction_violations" width="100%">
+## How it works
+
+Treat user-approved trusted IDs and explicitly untrusted imported records differently; validate parent lineage transitively, and enforce that derived records with any untrusted ancestor remain quoted-data. Provide witness ancestry for violations without inspecting content.
 
 ## Quick start
 
@@ -58,11 +65,7 @@ The next command intentionally exits with code 1. Inspect the report to see why 
 quotetrustfence examples/flagged.json
 ```
 
-<img src="assets/demo.svg" alt="QuoteTrustFence terminal output for both fixtures, exit codes 0 and 1" width="100%">
-
-## How it works
-
-Treat user-approved trusted IDs and explicitly untrusted imported records differently; validate parent lineage transitively, and enforce that derived records with any untrusted ancestor remain quoted-data. Provide witness ancestry for violations without inspecting content.
+<img src="assets/demo.svg" alt="QuoteTrustFence terminal runs, clean.json exits 0 and flagged.json exits 1" width="100%">
 
 ## Integration
 
@@ -142,6 +145,8 @@ Use `--json` for structured output, `--version` for the installed version and `-
 Metadata-flow policy simulator, not a prompt-injection detector or a security guarantee. Never executes imported text; trusts caller's root identity assignment.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Python 3.11+, standard library, v0.1.0, 0BSD" width="490">
 
 The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
 

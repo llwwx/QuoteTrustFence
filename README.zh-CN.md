@@ -1,20 +1,16 @@
-<div align="center">
-
-<img src="assets/banner.zh-CN.svg" alt="QuoteTrustFence · 已声明来源与祖先关系的引用数据隔离检查（不执行文本）" width="100%">
-
-**追踪到达指令通道的每一个未批准来源。**
-
-<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
-
 [English](README.md) · **简体中文** · [持续集成](https://github.com/llwwx/QuoteTrustFence/actions/workflows/ci.yml)
+
+<img src="assets/banner.zh-CN.svg" alt="QuoteTrustFence · 一条指令，来自哪些源头？" width="100%">
+
+**从指令追溯全部不可信或未经批准的源头，核对一条示例路径以外的风险。**
 
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
-</div>
-
-**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+## 一分钟试跑
 
 一条摘要混合了引用文档、受信系统消息和本地笔记。单条证据路径指向文档，即使移除它，未获批准的笔记仍会影响指令。
+
+在仓库根目录用 Python 3.11 或更高版本运行
 
 ```bash
 python quotetrustfence.py examples/sources.json --json
@@ -22,11 +18,20 @@ python quotetrustfence.py examples/sources.json --json
 
 [输入](examples/sources.json) → [完整报告](examples/sources.report.json)，`REVIEW`，退出码 `1`。
 
+<img src="assets/concept.zh-CN.svg" alt="doc 和 notes 均流入 summary，只有 system 被明确列为可信根节点。" width="100%">
+
+> 移除 `doc` 之后仍有 `notes` 这条路径。把摘要用作指令之前，先核对完整的 `root_impact`。
+
+<details>
+<summary>查看 JSON 示例</summary>
+
 报告中的 `summary`
 
 ```json
 {"records":4,"tainted":3,"instruction_violations":1,"exposed_roots":2}
 ```
+
+</details>
 
 ## 从单条路径追到所有受影响的指令
 
@@ -40,7 +45,9 @@ python quotetrustfence.py examples/sources.json --json
 - 派生摘要继承了不受信来源。
 - 可信根节点标识有误。
 
-<img src="assets/concept.zh-CN.svg" alt="通过与复核样例的字段对照 · instruction_violations" width="100%">
+## 工作原理
+
+沿父子关系传播来源信息。只要存在不受信的祖先，或受信根节点尚未获批，该记录就应留在 `quoted_data` 通道。进入 `instruction` 通道时，报告会给出一条可追溯的来源路径。
 
 ## 快速开始
 
@@ -58,11 +65,7 @@ quotetrustfence examples/clean.json --json
 quotetrustfence examples/flagged.json
 ```
 
-<img src="assets/demo.zh-CN.svg" alt="QuoteTrustFence 两组示例的终端输出及退出码 0 和 1" width="100%">
-
-## 工作原理
-
-沿父子关系传播来源信息。只要存在不受信的祖先，或受信根节点尚未获批，该记录就应留在 `quoted_data` 通道。进入 `instruction` 通道时，报告会给出一条可追溯的来源路径。
+<img src="assets/demo.zh-CN.svg" alt="QuoteTrustFence 终端实录，clean.json 退出码 0，flagged.json 退出码 1" width="100%">
 
 ## 集成示例
 
@@ -142,6 +145,8 @@ quotetrustfence [-h] [--version] [--json] input
 这是元数据流向检查，来源身份由调用方负责。工具不执行导入文本，无法检测正文中的提示词注入或保证系统安全。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，仅用标准库，版本 0.1.0，0BSD" width="490">
 
 仓库的[工作流](.github/workflows/ci.yml)覆盖 Linux、Windows、macOS 和 Python 3.11、3.12。可在干净的环境中从仓库根目录用 Bash 复核。
 

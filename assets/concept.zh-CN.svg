@@ -1,39 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" xml:lang="zh-CN">
-<title>QuoteTrustFence · 引用内容进入指令通道。</title>
-<rect x="0" y="0" width="960" height="344" fill="#0a1426" rx="18" stroke="none"/>
-<text x="32" y="43" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="23" font-weight="650" fill="#eff6ff" text-anchor="start">引用内容进入指令通道。</text>
-<text x="33" y="76" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="400" fill="#b7c8df" text-anchor="start">用两份输入文件对照同一组报告字段。</text>
-<rect x="30" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="54" cy="128" r="5" fill="#6de6c4"/>
-<text x="72" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#6de6c4" text-anchor="start">通过</text>
-<text x="448" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">clean.json</text>
-<rect x="49" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="51" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16.0" font-weight="500" fill="#b7c8df" text-anchor="start">instruction_violations</text>
-<text x="449" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<rect x="52" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<text x="51" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">records</text>
-<text x="449" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">3</text>
-<rect x="52" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="240" width="396.0" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<text x="51" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">tainted</text>
-<text x="449" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">2</text>
-<rect x="52" y="289" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="289" width="396.0" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<rect x="491" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="515" cy="128" r="5" fill="#ffbd7d"/>
-<text x="533" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#ffbd7d" text-anchor="start">需复核</text>
-<text x="909" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">flagged.json</text>
-<rect x="510" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="512" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16.0" font-weight="500" fill="#b7c8df" text-anchor="start">instruction_violations</text>
-<text x="910" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
-<rect x="513" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="191" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
-<text x="512" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">records</text>
-<text x="910" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">3</text>
-<rect x="513" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="240" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
-<text x="512" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">tainted</text>
-<text x="910" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">2</text>
-<rect x="513" y="289" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="289" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="438" viewBox="0 0 1200 438" role="img" aria-labelledby="title desc">
+<title id="title">一条指令，来自哪些源头？</title>
+<desc id="desc">doc 和 notes 均流入 summary，只有 system 被明确列为可信根节点。</desc>
+<rect x="0.00" y="0.00" width="1200.00" height="438.00" rx="0" fill="#f0f0e9" stroke="none" stroke-width="1" />
+<text x="44.0" y="56.0" fill="#233239" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="33.00" font-weight="680" text-anchor="start" letter-spacing="-0.7" xml:space="preserve" >一条证据路径，两个待查源头</text>
+<text x="1156.0" y="54.0" fill="#546063" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="end" letter-spacing="1.7" xml:space="preserve" >root_impact</text>
+<path d="M44.00 83.00 L1156.00 83.00" fill="none" stroke="#c5c8c4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="45.00" y="113.00" width="172.00" height="56.00" rx="9" fill="#b24427" stroke="none" stroke-width="1" />
+<text x="131.0" y="148.5" fill="#f0f0e9" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="22.00" font-weight="670" text-anchor="middle" letter-spacing="0" xml:space="preserve" >doc</text>
+<text x="245.0" y="148.0" fill="#b24427" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="20.00" font-weight="630" text-anchor="start" letter-spacing="0" xml:space="preserve" >untrusted</text>
+<path d="M400 141 C585 141 542 228 720 228" fill="none" stroke="#b24427" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="45.00" y="200.00" width="172.00" height="56.00" rx="9" fill="#b24427" stroke="none" stroke-width="1" />
+<text x="131.0" y="235.5" fill="#f0f0e9" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="22.00" font-weight="670" text-anchor="middle" letter-spacing="0" xml:space="preserve" >notes</text>
+<text x="245.0" y="235.0" fill="#b24427" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="20.00" font-weight="630" text-anchor="start" letter-spacing="0" xml:space="preserve" >unapproved</text>
+<path d="M400 228 C585 228 542 228 720 228" fill="none" stroke="#b24427" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<rect x="45.00" y="287.00" width="172.00" height="56.00" rx="9" fill="#21675f" stroke="none" stroke-width="1" />
+<text x="131.0" y="322.5" fill="#f0f0e9" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="22.00" font-weight="670" text-anchor="middle" letter-spacing="0" xml:space="preserve" >system</text>
+<text x="245.0" y="322.0" fill="#21675f" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="20.00" font-weight="630" text-anchor="start" letter-spacing="0" xml:space="preserve" >trusted</text>
+<path d="M400 315 C585 315 542 228 720 228" fill="none" stroke="#21675f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M714.00 228.00 L762.00 228.00" fill="none" stroke="#233239" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M762 228 l-10.0 5.4 l0.0 -10.8 Z" fill="#233239" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="775.00" y="167.00" width="366.00" height="126.00" rx="14" fill="#233239" stroke="none" stroke-width="1" />
+<text x="958.0" y="224.0" fill="#f0f0e9" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="34.00" font-weight="680" text-anchor="middle" letter-spacing="0" xml:space="preserve" >summary</text>
+<text x="958.0" y="263.0" fill="#f0f0e9" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="20.00" font-weight="480" text-anchor="middle" letter-spacing="0" xml:space="preserve" >指令通道</text>
+<rect x="0.00" y="370.00" width="1200.00" height="68.00" rx="0" fill="#233239" stroke="none" stroke-width="1" />
+<text x="44.0" y="413.0" fill="#f0f0e9" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="21.00" font-weight="650" text-anchor="start" letter-spacing="0" xml:space="preserve" >只有 system 属于已批准的根节点。</text>
+<text x="1154.0" y="413.0" fill="#f0f0e9" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="19.00" font-weight="560" text-anchor="end" letter-spacing="0" xml:space="preserve" >exposed_roots   2</text>
 </svg>
